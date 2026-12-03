@@ -1,0 +1,214 @@
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap");
+
+:root {
+    --night: #1b1033;
+    --night-deep: #120a24;
+    --purple: #4a2d78;
+    --violet: #5b3a8c;
+    --violet-light: #8e6bc4;
+    --blossom: #e9a3c9;
+    --gold: #d8b36a;
+    --parchment: #f3e9d2;
+    --parchment-dark: #e4d4b0;
+    --ink: #2a1a3f;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 2rem 1rem 3rem;
+    font-family: "Lora", Georgia, serif;
+    line-height: 1.6;
+    color: var(--parchment);
+    background-color: var(--purple);
+    overflow-x: hidden;
+}
+
+/* ---------- Layout ---------- */
+main {
+    position: relative;
+    z-index: 1;
+    max-width: 40rem;
+    margin: 0 auto;
+}
+
+/* ---------- Heading ---------- */
+h1 {
+    margin: 0 0 1.5rem;
+    text-align: center;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: clamp(1.5rem, 5vw, 2.1rem);
+    line-height: 1.25;
+    color: var(--blossom);
+    text-shadow: 0 0 18px rgba(233, 163, 201, 0.35);
+}
+
+/* Poneglyph-style strip of ancient characters */
+h1::after {
+    content: "\16A0  \16A2  \16A6  \16B1  \16B7  \16C1  \16DA  \16DE";
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 1rem;
+    letter-spacing: 0.4em;
+    text-shadow: none;
+    color: var(--violet-light);
+    opacity: 0.85;
+}
+
+/* ---------- Form (parchment tablet) ---------- */
+form {
+    position: relative;
+    padding: 1.75rem;
+    color: var(--ink);
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.35), transparent 30%),
+        var(--parchment);
+    border: 2px solid var(--gold);
+    border-radius: 0.5rem;
+    box-shadow:
+        0 0 0 6px rgba(216, 179, 106, 0.15),
+        0 20px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* Violet corner brackets */
+form::before,
+form::after {
+    content: "";
+    position: absolute;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 3px solid var(--violet);
+    pointer-events: none;
+}
+
+form::before {
+    top: 0.5rem;
+    left: 0.5rem;
+    border-right: 0;
+    border-bottom: 0;
+}
+
+form::after {
+    right: 0.5rem;
+    bottom: 0.5rem;
+    border-left: 0;
+    border-top: 0;
+}
+
+.question {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1.5rem;
+}
+
+label {
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+/* Question number "seal" */
+.num {
+    display: inline-block;
+    min-width: 2rem;
+    margin-right: 0.35rem;
+    padding: 0.05rem 0.4rem;
+    text-align: center;
+    font-family: "Cinzel", Georgia, serif;
+    font-weight: 700;
+    color: var(--parchment);
+    background: linear-gradient(135deg, var(--violet), var(--night));
+    border: 1px solid var(--gold);
+    border-radius: 0.25rem;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 0.75rem;
+    font-family: "Lora", Georgia, serif;
+    font-size: 1rem;
+    color: var(--ink);
+    background-color: #fffaf0;
+    border: 1px solid var(--violet);
+    border-radius: 0.25rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: var(--blossom);
+    box-shadow: 0 0 0 3px rgba(142, 107, 196, 0.45);
+}
+
+/* ---------- Code sample ---------- */
+pre {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0.25rem 0 1rem 2.6rem;
+    padding: 1rem 1.25rem;
+    overflow-x: auto;
+    background-color: var(--night);
+    border-left: 4px solid var(--blossom);
+    border-radius: 0.25rem;
+}
+
+code {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.85rem;
+    color: var(--blossom);
+}
+
+/* ---------- Button ---------- */
+button {
+    display: block;
+    width: 100%;
+    padding: 1rem;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--parchment);
+    background: linear-gradient(135deg, var(--violet), var(--night));
+    border: 2px solid var(--gold);
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+button:hover,
+button:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(91, 58, 140, 0.55);
+    outline: none;
+}
+
+/* ---------- Accessibility & small screens ---------- */
+@media (prefers-reduced-motion: reduce) {
+    button {
+        transition: none;
+    }
+}
+
+@media (max-width: 30rem) {
+    form {
+        padding: 1.25rem;
+    }
+
+    pre {
+        margin-left: 0;
+    }
+}
